@@ -1,0 +1,813 @@
+/* ============================================================
+   JARVIS AI WINDOWS ASSISTANT — Iron Man HUD Stylesheet
+   animations.css — Complete @keyframes Library
+   ============================================================ */
+
+/* ── Arc Reactor Rotations ───────────────────────────────── */
+
+/**
+ * arcRotate
+ * Drives all clockwise-rotating arc rings.
+ * Used by: .arc-ring--1, .arc-ring--3, .arc-ring--5,
+ *          .boot-arc-ring--outer, .boot-arc-ring--inner
+ */
+@keyframes arcRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/**
+ * arcRotateReverse
+ * Counter-clockwise variant — creates layered depth on the reactor.
+ * Used by: .arc-ring--2, .arc-ring--4, .boot-arc-ring--mid
+ */
+@keyframes arcRotateReverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* ── Scanline ─────────────────────────────────────────────── */
+
+/**
+ * scanline
+ * Slow vertical scroll of a glowing band — CRT monitor effect.
+ * Used by: .scanline::after
+ */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(250%);
+  }
+}
+
+/* ── Holographic Pulse ────────────────────────────────────── */
+
+/**
+ * holoPulse
+ * Breathes the glow on holographic text elements.
+ * Used by: .holo-text
+ */
+@keyframes holoPulse {
+  0%, 100% {
+    opacity: 1;
+    text-shadow:
+      0 0 7px  #00D4FF,
+      0 0 10px #00D4FF,
+      0 0 21px #00D4FF,
+      0 0 42px rgba(0, 212, 255, 0.6),
+      0 0 82px rgba(0, 212, 255, 0.3);
+  }
+  50% {
+    opacity: 0.82;
+    text-shadow:
+      0 0 4px  #00D4FF,
+      0 0 8px  #00D4FF,
+      0 0 14px rgba(0, 212, 255, 0.8),
+      0 0 28px rgba(0, 212, 255, 0.4),
+      0 0 50px rgba(0, 212, 255, 0.15);
+  }
+}
+
+/* ── Glitch ───────────────────────────────────────────────── */
+
+/**
+ * glitch
+ * RGB-split chromatic aberration text glitch.
+ * Used by: .holo-text--glitch, .holo-text--glitch::before / ::after
+ */
+@keyframes glitch {
+  0%,
+  95%,
+  100% {
+    transform: translateX(0);
+    clip-path: none;
+    opacity: 1;
+  }
+  96% {
+    transform: translateX(-3px) skewX(-2deg);
+    clip-path: polygon(0 10%, 100% 10%, 100% 40%, 0 40%);
+    opacity: 0.85;
+  }
+  97% {
+    transform: translateX(3px) skewX(2deg);
+    clip-path: polygon(0 55%, 100% 55%, 100% 75%, 0 75%);
+    opacity: 0.9;
+  }
+  98% {
+    transform: translateX(-1px);
+    clip-path: polygon(0 0%, 100% 0%, 100% 20%, 0 20%);
+    opacity: 0.7;
+  }
+  99% {
+    transform: translateX(2px) scaleX(1.01);
+    clip-path: polygon(0 80%, 100% 80%, 100% 100%, 0 100%);
+    opacity: 0.85;
+  }
+}
+
+/* ── Radar Sweep ──────────────────────────────────────────── */
+
+/**
+ * radarSweep
+ * Full 360° rotation of the conic-gradient radar sweep cone.
+ * Used by: .radar-sweep
+ */
+@keyframes radarSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Boot Sequence ────────────────────────────────────────── */
+
+/**
+ * bootSequence
+ * Staggered slide-in and fade for each boot log line.
+ * Used by: .boot-line (with animation-delay staggering)
+ */
+@keyframes bootSequence {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+    letter-spacing: 0.4em;
+  }
+  40% {
+    opacity: 0.6;
+    transform: translateX(2px);
+    letter-spacing: 0.15em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    letter-spacing: normal;
+  }
+}
+
+/* ── Neon Flicker ─────────────────────────────────────────── */
+
+/**
+ * neonFlicker
+ * Irregular opacity flicker that simulates a neon tube warming up
+ * or subtle electrical instability in the HUD borders.
+ * Used by: .neon-border, .boot-cursor, neon text elements
+ */
+@keyframes neonFlicker {
+  0%,
+  19%,
+  21%,
+  23%,
+  25%,
+  54%,
+  56%,
+  100% {
+    opacity: 1;
+    box-shadow:
+      0 0 4px  rgba(0, 212, 255, 0.4),
+      0 0 11px rgba(0, 212, 255, 0.3),
+      0 0 19px rgba(0, 212, 255, 0.2);
+  }
+  20%,
+  24%,
+  55% {
+    opacity: 0.4;
+    box-shadow: none;
+  }
+}
+
+/* ── Data Stream ──────────────────────────────────────────── */
+
+/**
+ * dataStream
+ * Horizontal shimmer / moving highlight across bars and text.
+ * Used by: .metric-fill::after, .data-stream__content
+ */
+@keyframes dataStream {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(400%);
+    opacity: 0;
+  }
+}
+
+/* ── Hexagon Grid ─────────────────────────────────────────── */
+
+/**
+ * hexagonGrid
+ * Very slow, subtle parallax drift of the background hex pattern.
+ * Used by: .hex-grid-bg
+ */
+@keyframes hexagonGrid {
+  0%,
+  100% {
+    opacity: 0.04;
+    transform: translate(0, 0);
+  }
+  25% {
+    opacity: 0.06;
+    transform: translate(4px, -3px);
+  }
+  50% {
+    opacity: 0.035;
+    transform: translate(-2px, 5px);
+  }
+  75% {
+    opacity: 0.055;
+    transform: translate(3px, 2px);
+  }
+}
+
+/* ── Pulse Core ───────────────────────────────────────────── */
+
+/**
+ * pulseCore
+ * Breathing scale + glow for the arc reactor core and indicator dots.
+ * Used by: .arc-core, .boot-core, .status-indicator--online .status-indicator__dot
+ */
+@keyframes pulseCore {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 20px rgba(0, 212, 255, 0.8),
+      0 0 40px rgba(0, 212, 255, 0.4),
+      0 0 80px rgba(0, 212, 255, 0.2);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow:
+      0 0 28px rgba(0, 212, 255, 1),
+      0 0 56px rgba(0, 212, 255, 0.6),
+      0 0 110px rgba(0, 212, 255, 0.3);
+  }
+}
+
+/* ── Ring Expand ──────────────────────────────────────────── */
+
+/**
+ * ringExpand
+ * Outward-expanding semi-transparent ring — sonar / ping effect.
+ * Used by: .ring-expand
+ */
+@keyframes ringExpand {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.9;
+    border-width: 2px;
+  }
+  70% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+    border-width: 0.5px;
+  }
+}
+
+/* ── Waveform ─────────────────────────────────────────────── */
+
+/**
+ * waveform
+ * Sine-wave-like height oscillation for voice spectrum bars.
+ * Each .voice-bar gets a different animation-delay to stagger the wave.
+ * Used by: .voice-bar
+ */
+@keyframes waveform {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+    opacity: 0.5;
+  }
+  25% {
+    transform: scaleY(0.8);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+    filter: brightness(1.3);
+  }
+  75% {
+    transform: scaleY(0.6);
+    opacity: 0.7;
+  }
+}
+
+/* ── Ticker Scroll ────────────────────────────────────────── */
+
+/**
+ * tickerScroll
+ * Continuous leftward scroll for the news / data ticker strip.
+ * Used by: .ticker-track
+ */
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Fade In Up ───────────────────────────────────────────── */
+
+/**
+ * fadeInUp
+ * Standard upward entry fade — content reveal after boot.
+ * Used by: .boot-screen, .chat-message, general UI panels
+ */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Fade In Left ─────────────────────────────────────────── */
+
+/**
+ * fadeInLeft
+ * Slide in from the left — sidebar and left-panel reveals.
+ */
+@keyframes fadeInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  60% {
+    opacity: 0.8;
+    transform: translateX(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── Fade In Right ────────────────────────────────────────── */
+
+/**
+ * fadeInRight
+ * Slide in from the right — right-panel and notification reveals.
+ */
+@keyframes fadeInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  60% {
+    opacity: 0.8;
+    transform: translateX(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── Power On ─────────────────────────────────────────────── */
+
+/**
+ * powerOn
+ * Screen power-on bloom: starts as a thin horizontal line of white light
+ * that expands to fill the screen, then fades to the normal HUD.
+ * Used by: .boot-screen--exiting
+ */
+@keyframes powerOn {
+  0% {
+    opacity: 1;
+    filter: brightness(1);
+    clip-path: inset(50% 0 50% 0);
+  }
+  15% {
+    clip-path: inset(48% 0 48% 0);
+    filter: brightness(8);
+  }
+  30% {
+    clip-path: inset(30% 0 30% 0);
+    filter: brightness(4);
+  }
+  55% {
+    clip-path: inset(0% 0 0% 0);
+    filter: brightness(2.5);
+  }
+  75% {
+    clip-path: inset(0% 0 0% 0);
+    filter: brightness(1.5);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0% 0 0% 0);
+    filter: brightness(1);
+    opacity: 0;
+  }
+}
+
+/* ── Supplementary Utility Animations ────────────────────── */
+
+/**
+ * fadeIn
+ * Simple opacity-only fade — lightweight, no translate.
+ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/**
+ * fadeOut
+ * Opposite of fadeIn — for dismissal transitions.
+ */
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/**
+ * slideDown
+ * Dropdown menu / notification tray reveal.
+ */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scaleY(0.9);
+    transform-origin: top center;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+/**
+ * blinkCaret
+ * Terminal cursor blink.
+ */
+@keyframes blinkCaret {
+  0%,
+  100% { opacity: 1; }
+  50%  { opacity: 0; }
+}
+
+/**
+ * spinSlow
+ * Gentle full rotation used for loading spinners and
+ * outer decorative elements that shouldn't feel urgent.
+ */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/**
+ * spinFast
+ * Rapid rotation — inner spinner ring during data loading.
+ */
+@keyframes spinFast {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/**
+ * bouncePulse
+ * Three-dot loading indicator bounce.
+ * Individual dots use animation-delay: 0s / 0.2s / 0.4s.
+ */
+@keyframes bouncePulse {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.5;
+  }
+  40% {
+    transform: translateY(-6px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+/**
+ * shimmer
+ * Background shimmer sweep for skeleton loaders.
+ */
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+/**
+ * countUp
+ * Rapid vertical scroll — number counter effect.
+ * Pair with a JS counter; this handles the visual blur during count.
+ */
+@keyframes countUp {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+    filter: blur(4px);
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/**
+ * alertFlash
+ * High-visibility two-flash for critical alerts (border, background, badge).
+ */
+@keyframes alertFlash {
+  0%,
+  100% {
+    opacity: 1;
+    border-color: rgba(255, 51, 51, 0.6);
+    box-shadow: 0 0 12px rgba(255, 51, 51, 0.3);
+  }
+  25%,
+  75% {
+    opacity: 0.7;
+    border-color: rgba(255, 51, 51, 0.2);
+    box-shadow: none;
+  }
+  50% {
+    opacity: 1;
+    border-color: rgba(255, 51, 51, 0.8);
+    box-shadow: 0 0 24px rgba(255, 51, 51, 0.5);
+  }
+}
+
+/**
+ * successPop
+ * Quick scale-up pop for confirmations and successful actions.
+ */
+@keyframes successPop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/**
+ * panelReveal
+ * Horizontal clip-path reveal for HUD panels on mount.
+ */
+@keyframes panelReveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+/**
+ * borderTrace
+ * Traces a glowing border around a panel — used for panel selection
+ * or highlight activation. Best applied to a ::before pseudo-element
+ * with border and transparent background.
+ */
+@keyframes borderTrace {
+  0% {
+    clip-path: inset(0 100% 100% 0 round 4px);
+  }
+  25% {
+    clip-path: inset(0 0 100% 0 round 4px);
+  }
+  50% {
+    clip-path: inset(0 0 0 100% round 4px);
+  }
+  75% {
+    clip-path: inset(100% 0 0 0 round 4px);
+  }
+  100% {
+    clip-path: inset(0 0 0 0 round 4px);
+  }
+}
+
+/**
+ * matrixRain
+ * Used for falling character "Matrix rain" overlays.
+ * Apply to individual column elements with translateY.
+ */
+@keyframes matrixRain {
+  0% {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/**
+ * depthBob
+ * Gentle vertical float — used for 3D-ish floating UI elements
+ * and overlay labels to suggest holographic depth.
+ */
+@keyframes depthBob {
+  0%,
+  100% {
+    transform: translateY(0px) translateZ(0);
+  }
+  50% {
+    transform: translateY(-6px) translateZ(0);
+  }
+}
+
+/**
+ * targetLock
+ * Corner bracket animation simulating a targeting reticule locking onto
+ * a subject. Apply to .corner-bracket elements with a short duration.
+ */
+@keyframes targetLock {
+  0% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/**
+ * signalPing
+ * Single outward ring pulse — one-shot connection established signal.
+ * Usage: animation: signalPing 0.6s ease-out forwards;
+ */
+@keyframes signalPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+    box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.6);
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+    box-shadow: 0 0 0 20px rgba(0, 212, 255, 0);
+  }
+}
+
+/**
+ * energyCharge
+ * Left-to-right fill animation for power/energy bars.
+ * Usage: apply to .metric-fill width via JS or a wrapping animation.
+ */
+@keyframes energyCharge {
+  0% {
+    width: 0%;
+    box-shadow: none;
+  }
+  60% {
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.8);
+  }
+  100% {
+    width: var(--target-width, 100%);
+    box-shadow: 0 0 6px rgba(0, 212, 255, 0.4);
+  }
+}
+
+/**
+ * interference
+ * Horizontal displacement glitch for full-panel interference effect.
+ * Simulate signal noise — use sparingly on the root element.
+ */
+@keyframes interference {
+  0%,
+  98%,
+  100% {
+    transform: translateX(0);
+    filter: none;
+  }
+  98.5% {
+    transform: translateX(-3px);
+    filter: hue-rotate(90deg) brightness(1.2);
+  }
+  99% {
+    transform: translateX(4px);
+    filter: hue-rotate(-90deg) brightness(0.9);
+  }
+  99.5% {
+    transform: translateX(-1px);
+    filter: hue-rotate(30deg);
+  }
+}
+
+/**
+ * overloadFlare
+ * Red-tinted full-screen overload warning flash.
+ * Apply to a fixed overlay element with rgba(255, 51, 51, ...) background.
+ */
+@keyframes overloadFlare {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.12;
+  }
+  20% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.08;
+  }
+  55% {
+    opacity: 0;
+  }
+}
+
+/* ── Reduced Motion ───────────────────────────────────────── */
+
+/**
+ * Respect user preference for reduced motion.
+ * All decorative animations are paused; functional transitions
+ * (opacity fades for visibility) remain at very short durations.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scanline,
+  .scanline::after,
+  .arc-ring,
+  .arc-core,
+  .boot-arc-ring,
+  .boot-core,
+  .radar-sweep,
+  .ring-expand,
+  .hex-grid-bg,
+  .holo-text,
+  .holo-text--glitch,
+  .holo-text--glitch::before,
+  .holo-text--glitch::after,
+  .voice-bar,
+  .ticker-track,
+  .metric-fill::after {
+    animation: none !important;
+  }
+}

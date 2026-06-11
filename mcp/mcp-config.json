@@ -1,0 +1,105 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "C:\\Users",
+        "C:\\Projects"
+      ],
+      "description": "File system access for reading/writing files on Windows",
+      "env": {}
+    },
+    "brave-search": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-brave-search"
+      ],
+      "description": "Web search via Brave Search API",
+      "env": {
+        "BRAVE_API_KEY": "${BRAVE_API_KEY}"
+      }
+    },
+    "windows-control": {
+      "command": "node",
+      "args": [
+        "${JARVIS_ROOT}/mcp/servers/windows-control-server.js"
+      ],
+      "description": "Custom MCP server for Windows system control",
+      "env": {
+        "BACKEND_URL": "http://localhost:3001"
+      }
+    },
+    "memory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "description": "Persistent memory storage for JARVIS context",
+      "env": {
+        "MEMORY_FILE": "${JARVIS_ROOT}/data/jarvis-memory.json"
+      }
+    },
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "description": "GitHub repository access",
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+    "puppeteer": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-puppeteer"
+      ],
+      "description": "Browser automation for web scraping and control",
+      "env": {}
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "description": "Enhanced sequential reasoning for complex tasks",
+      "env": {}
+    }
+  },
+  "jarvisSettings": {
+    "defaultModel": "claude-3-5-sonnet-20241022",
+    "fallbackModel": "claude-3-haiku-20240307",
+    "maxTokens": 4096,
+    "temperature": 0.7,
+    "systemPrompt": "You are JARVIS, the AI assistant from Iron Man. You have access to Windows system control, web search, and file system tools. Be helpful, precise, and occasionally witty. Keep responses concise unless detail is specifically requested.",
+    "mcpEnabled": true,
+    "autoConnectMcp": true
+  },
+  "gestureMapping": {
+    "FIST": "minimize_window",
+    "OPEN_HAND": "maximize_window",
+    "THUMBS_UP": "volume_up",
+    "THUMBS_DOWN": "volume_down",
+    "PEACE": "scroll_up",
+    "THREE_FINGERS": "scroll_down",
+    "SWIPE_LEFT": "prev_window",
+    "SWIPE_RIGHT": "next_window",
+    "PINCH": "click"
+  },
+  "voiceSettings": {
+    "wakeWords": ["jarvis", "hey jarvis", "ok jarvis"],
+    "language": "en-US",
+    "ttsVoice": "en-GB",
+    "ttsRate": 1.0,
+    "ttsPitch": 0.9,
+    "commandTimeout": 8,
+    "continuousListening": true
+  }
+}

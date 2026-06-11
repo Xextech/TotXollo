@@ -1,15 +1,8 @@
-# Maven
-/target/
-
-# IDE
-/.idea/
-/.vscode/
-*.iml
-
-# NetBeans private files
-/nbproject/private/
-
-# OS
-.DS_Store
-Thumbs.db
-
+node_modules/
+dist/
+.env
+*.log
+__pycache__/
+*.pyc
+.venv/
+release/
